@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee News</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="news-container">
+        <div class="header">
+            <h1>Employee News</h1>
+            <div class="header-right">
+                <span class="user-info">Welcome, <strong id="username"></strong></span>
+                <button id="logoutBtn" class="btn-secondary">Logout</button>
+            </div>
+        </div>
+
+        <!-- Admin section (only visible to admins) -->
+        <div id="adminSection" class="admin-section" style="display: none;">
+            <h2>Admin Panel</h2>
+
+            <div class="admin-tabs">
+                <button class="tab-button active" data-tab="createNews">Create News</button>
+                <button class="tab-button" data-tab="createUser">Create User</button>
+                <button class="tab-button" data-tab="manageGroups">Manage Groups</button>
+                <button class="tab-button" data-tab="manageUsers">Manage Users</button>
+            </div>
+
+            <!-- Create News Tab -->
+            <div id="createNews" class="tab-content active">
+                <form id="createNewsForm">
+                    <div class="form-group">
+                        <label for="newsTitle">Title</label>
+                        <input type="text" id="newsTitle" name="title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newsContent">Content</label>
+                        <textarea id="newsContent" name="content" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Visible to Groups:</label>
+                        <div id="newsGroupsList" class="groups-list"></div>
+                    </div>
+
+                    <div id="newsSuccessMessage" class="success-message"></div>
+                    <div id="newsErrorMessage" class="error-message"></div>
+
+                    <button type="submit" class="btn-primary">Publish News</button>
+                </form>
+            </div>
+
+            <!-- Create User Tab -->
+            <div id="createUser" class="tab-content">
+                <form id="createUserForm">
+                    <div class="form-group">
+                        <label for="newUsername">Username</label>
+                        <input type="text" id="newUsername" name="username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword">Password</label>
+                        <input type="password" id="newPassword" name="password" required>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="isAdmin" name="isAdmin">
+                        <label for="isAdmin">Admin user</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Member of Groups:</label>
+                        <div id="userGroupsList" class="groups-list"></div>
+                    </div>
+
+                    <div id="userSuccessMessage" class="success-message"></div>
+                    <div id="userErrorMessage" class="error-message"></div>
+
+                    <button type="submit" class="btn-primary">Create User</button>
+                </form>
+            </div>
+
+            <!-- Manage Groups Tab -->
+            <div id="manageGroups" class="tab-content">
+                <form id="createGroupForm">
+                    <div class="form-group">
+                        <label for="groupName">Group Name</label>
+                        <input type="text" id="groupName" name="groupName" required>
+                    </div>
+
+                    <div id="groupSuccessMessage" class="success-message"></div>
+                    <div id="groupErrorMessage" class="error-message"></div>
+
+                    <button type="submit" class="btn-primary">Create Group</button>
+                </form>
+
+                <div style="margin-top: 30px;">
+                    <h3>Existing Groups</h3>
+                    <div id="existingGroupsList" class="existing-groups"></div>
+                </div>
+            </div>
+
+            <!-- Manage Users Tab -->
+            <div id="manageUsers" class="tab-content">
+                <div id="userManagementSuccessMessage" class="success-message"></div>
+                <div id="userManagementErrorMessage" class="error-message"></div>
+
+                <div id="usersList" class="users-list"></div>
+            </div>
+        </div>
+
+        <!-- Edit User Modal -->
+        <div id="editUserModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeUserModal">&times;</span>
+                <h2>Edit User</h2>
+
+                <form id="editUserForm">
+                    <input type="hidden" id="editUserId">
+
+                    <div class="form-group">
+                        <label for="editUsername">Username</label>
+                        <input type="text" id="editUsername" name="username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editPassword">Password (leave blank to keep current)</label>
+                        <input type="password" id="editPassword" name="password">
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="editIsAdmin" name="isAdmin">
+                        <label for="editIsAdmin">Admin user</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Member of Groups:</label>
+                        <div id="editUserGroupsList" class="groups-list"></div>
+                    </div>
+
+                    <div id="editUserSuccessMessage" class="success-message"></div>
+                    <div id="editUserErrorMessage" class="error-message"></div>
+
+                    <button type="submit" class="btn-primary">Update User</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit News Modal -->
+        <div id="editNewsModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeNewsModal">&times;</span>
+                <h2>Edit News</h2>
+
+                <form id="editNewsForm">
+                    <input type="hidden" id="editNewsId">
+
+                    <div class="form-group">
+                        <label for="editNewsTitle">Title</label>
+                        <input type="text" id="editNewsTitle" name="title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editNewsContent">Content</label>
+                        <textarea id="editNewsContent" name="content" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Visible to Groups:</label>
+                        <div id="editNewsGroupsList" class="groups-list"></div>
+                    </div>
+
+                    <div id="editNewsSuccessMessage" class="success-message"></div>
+                    <div id="editNewsErrorMessage" class="error-message"></div>
+
+                    <button type="submit" class="btn-primary">Update News</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Readers Modal -->
+        <div id="readersModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeReadersModal">&times;</span>
+                <h2>News Read Statistics</h2>
+
+                <div id="readersStats" style="margin: 20px 0;"></div>
+
+                <div style="margin-top: 20px;">
+                    <h3 style="color: #28a745;">Read by:</h3>
+                    <div id="readUsersList" style="margin-top: 10px;"></div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #dc3545;">Not read yet:</h3>
+                    <div id="unreadUsersList" style="margin-top: 10px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- News list -->
+        <div id="newsList" class="news-list"></div>
+    </div>
+
+    <script src="/js/news.js"></script>
+</body>
+</html>
